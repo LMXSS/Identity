@@ -1,0 +1,38 @@
+## [ Asp.Net Core ]
+.vs/
+bin/
+obj/
+out/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## [ Entity Framework & SQLite ]
+# Ignoramos o arquivo de banco local para que cada dev tenha o seu
+# e para não dar erro de lock no Git
+*.db
+*.db-shm
+*.db-wal
+
+## [ Docker ]
+.dockerignore
+
+## [ Secrets & Environment ]
+.env
+appsettings.Development.json
+# Nota: Muitas vezes mantemos o appsettings.Development.json no Git 
+# em projetos de estudo, mas em produção ele deve ser ignorado.
+
+## [ User-specific files ]
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## [ OS specific files ]
+.DS_Store
+Thumbs.db

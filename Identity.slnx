@@ -1,3 +1,7 @@
 <Solution>
-  <Project Path="Identity/Identity.csproj" />
+  <Project Path="Identity.Application/Identity.Application.csproj" Id="38165606-3cea-4f1c-88fd-7693567a9624" />
+  <Project Path="Identity.Domain/Identity.Domain.csproj" Id="6c46a8c5-089d-437c-b53c-1d0f04dc7547" />
+  <Project Path="Identity.Infrastructure/Identity.Infrastructure.csproj" Id="690ec677-5e9d-49a3-9177-db3a407d2bac" />
+  <Project Path="Identity.Tests/Identity.Tests.csproj" Id="28f766df-055b-43a0-8f24-f5ecb0114073" />
+  <Project Path="Identity/Identity.Host.csproj" />
 </Solution>

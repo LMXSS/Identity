@@ -12,19 +12,19 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Identity/Identity.csproj", "Identity/"]
-RUN dotnet restore "./Identity/Identity.csproj"
+COPY ["Identity.Host/Identity.Host.csproj", "Identity.Host/"]
+RUN dotnet restore "./Identity.Host/Identity.Host.csproj"
 COPY . .
-WORKDIR "/src/Identity"
-RUN dotnet build "./Identity.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Identity.Host"
+RUN dotnet build "./Identity.Host.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # Esta fase é usada para publicar o projeto de serviço a ser copiado para a fase final
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Identity.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./Identity.Host.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # Esta fase é usada na produção ou quando executada no VS no modo normal (padrão quando não está usando a configuração de Depuração)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Identity.dll"]
+ENTRYPOINT ["dotnet", "Identity.Host.dll"]
